@@ -1,0 +1,14 @@
+/migrationsapps/__pycache__/__init__.cpython-39.pyc
+apps/__pycache__/__init__.cpython-39.pyc
+
+venv
+migrations/versions
+apps/routes/__pycache__/__init__.cpython-39.pyc
+apps/routes/__pycache__
+apps/utils/__pycache__
+apps/__pycache__
+
+logs
+
+__pycache__
+migrations
