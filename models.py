@@ -22,13 +22,14 @@ class Book(db.Model):
     title = db.Column(db.String(300), nullable=False)
     author = db.Column(db.String(200), nullable=False)
     isbn = db.Column(db.String(50), nullable=True)
-    price = db.Column(db.Numeric(10,2), nullable=False, default=0.00)
+    price = db.Column(db.Numeric(10, 2), nullable=False, default=0.00)  # Used as rent fee
     cover_image_url = db.Column(db.String(500))
     issue_count = db.Column(db.Integer, default=0)
+    rent_days = db.Column(db.Integer, default=7)  # New field — default loan period
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     issues = db.relationship("Issue", back_populates="book", cascade="all, delete-orphan")
-
+    
 class CartItem(db.Model):
     __tablename__ = "cart_items"
     id = db.Column(db.Integer, primary_key=True)

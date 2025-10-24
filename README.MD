@@ -30,9 +30,8 @@ pip install -r requirements.txt
 
 ## Notes
 - JWT token must be sent as `Authorization: Bearer <token>`
-- Issue return date default is 14 days
+- Issue return date default is 7 days but it is fully dynamic
 - `issue_count` on `Book` increments on checkout
 
-## Optional
+## Details
 - Postman collection included as `postman_collection.json`
-- Consider adding pagination and input validation for production

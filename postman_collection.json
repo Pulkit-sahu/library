@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "b6f4d611-3b63-4a17-bb17-verifiedpips",
+    "name": "Library Management API",
+    "description": "Complete Postman collection for Library Management System (Flask + MySQL + JWT). Includes authentication, books, cart, issue, and return APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root & Health",
+      "item": [
+        {
+          "name": "Index Route",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5000/"
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5000/health"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Librarian\",\n  \"email\": \"lib@example.com\",\n  \"password\": \"1234\",\n  \"role\": \"librarian\"\n}"
+            },
+            "url": "http://127.0.0.1:5000/auth/register"
+          },
+          "response": [
+            {
+              "code": 201,
+              "body": "{\n  \"status\": true,\n  \"message\": \"User registered successfully\",\n  \"data\": {\n    \"user_id\": 1,\n    \"name\": \"Librarian\",\n    \"email\": \"lib@example.com\",\n    \"role\": \"librarian\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"lib@example.com\",\n  \"password\": \"1234\"\n}"
+            },
+            "url": "http://127.0.0.1:5000/auth/login"
+          },
+          "response": [
+            {
+              "code": 200,
+              "body": "{\n  \"status\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"access_token\": \"<jwt_token>\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Librarian\",\n      \"email\": \"lib@example.com\",\n      \"role\": \"librarian\"\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Books (Librarian)",
+      "item": [
+        {
+          "name": "Add Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The Alchemist\",\n  \"author\": \"Paulo Coelho\",\n  \"isbn\": \"9780061122415\",\n  \"price\": 299.00,\n  \"cover_image_url\": \"https://example.com/alchemist.jpg\"\n}"
+            },
+            "url": "http://127.0.0.1:5000/books"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Book",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "http://127.0.0.1:5000/books/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Book Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "http://127.0.0.1:5000/books/report?sort=most_issued"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books (Customer)",
+      "item": [
+        {
+          "name": "List All Books",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5000/books?sort=author"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cart & Issue Management",
+      "item": [
+        {
+          "name": "Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 1}"
+            },
+            "url": "http://127.0.0.1:5000/cart/add"
+          },
+          "response": []
+        },
+        {
+          "name": "Checkout (Issue Books)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_ids\": [1]\n}"
+            },
+            "url": "http://127.0.0.1:5000/cart/checkout"
+          },
+          "response": []
+        },
+        {
+          "name": "Return Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"issue_id\": 1\n}"
+            },
+            "url": "http://127.0.0.1:5000/cart/return"
+          },
+          "response": [
+            {
+              "code": 200,
+              "body": "{\n  \"status\": true,\n  \"message\": \"Book returned successfully\",\n  \"data\": {\n    \"book_title\": \"The Alchemist\",\n    \"rent_price\": 299,\n    \"fine\": 0,\n    \"total_fee\": 299,\n    \"days_late\": 0,\n    \"return_date\": \"2025-10-23T10:00:00Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Issues (User/Librarian)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "http://127.0.0.1:5000/cart/issues"
+          },
+          "response": []
+        },
+        {
+          "name": "Save for Later",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 1\n}"
+            },
+            "url": "http://127.0.0.1:5000/cart/save"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
